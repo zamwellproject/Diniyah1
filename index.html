@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bank Soal & Ringkasan ASAS 1 — Kelas 10</title>
+  <title>Belajar Diniyah Aja</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -11,112 +11,125 @@
   <link rel="stylesheet" href="css/layout.css" />
   <link rel="stylesheet" href="css/components.css" />
 </head>
-<body>
-  <header class="top-nav">
-    <div class="nav-inner">
-      <div class="brand">
-        <span class="brand-mark"></span>
-        <div class="brand-text">
-          <h1>Evaluasi &amp; Ringkasan ASAS 1</h1>
-          <p>Kurikulum Kelas 10 &middot; Arsip 240 Butir Soal</p>
-        </div>
-      </div>
-      <nav class="subject-tabs" id="subjectTabs" aria-label="Pilih Mata Pelajaran"></nav>
+<body data-view="landing">
+  <!-- LANDING PAGE VIEW -->
+  <div class="view-panel landing-view active" id="landingView">
+    <div class="landing-hero">
+      <div class="landing-badge">Kurikulum Diniyah Kelas 10</div>
+      <h1>Belajar Diniyah Aja</h1>
+      <p>Platform latihan soal dan ringkasan materi interaktif untuk memperkuat pemahaman Aqidah, Bahasa Arab, Nahwu, dan Shorof secara sistematis.</p>
+      <button type="button" class="btn btn-primary btn-cta" id="btnStartApp">Mulai Pelajaran</button>
     </div>
-  </header>
+  </div>
 
-  <main class="workspace">
-    <aside class="sidebar" id="chapterSidebar">
-      <div class="sidebar-header">
-        <span class="eyebrow">Daftar Materi</span>
-        <h2 id="currentSubjectTitle">Aqidah</h2>
-        <p id="currentSubjectMeta">4 Bab &middot; 60 Soal</p>
-      </div>
-      <ul class="chapter-list" id="chapterList"></ul>
-      <div class="sidebar-footer">
-        <button type="button" class="btn btn-secondary btn-full" id="btnAllChapters">
-          Latihan Gabungan Semua Bab
-        </button>
-      </div>
-    </aside>
-
-    <section class="stage">
-      <div class="mode-bar">
-        <div class="segmented-control" role="tablist">
-          <button type="button" class="seg-btn active" data-mode="summary" id="tabSummary">Ringkasan Materi</button>
-          <button type="button" class="seg-btn" data-mode="quiz" id="tabQuiz">Latihan Soal</button>
-        </div>
-        <div class="stage-meta" id="stageMeta">Bab 1</div>
-      </div>
-
-      <!-- VIEW 1: RINGKASAN MATERI -->
-      <article class="view-panel active" id="summaryView">
-        <div class="summary-card">
-          <header class="summary-header">
-            <span class="badge" id="summaryBadge">Bab 1</span>
-            <h3 id="summaryTitleAr" class="arabic-heading" dir="rtl" lang="ar"></h3>
-            <h4 id="summaryTitleId"></h4>
-          </header>
-          <div class="summary-body" id="summaryContent"></div>
-          <footer class="summary-footer">
-            <button type="button" class="btn btn-primary" id="btnStartChapterQuiz">
-              Mulai Latihan Bab Ini
-            </button>
-          </footer>
-        </div>
-      </article>
-
-      <!-- VIEW 2: SLIDE QUIZ -->
-      <section class="view-panel" id="quizView">
-        <div class="quiz-progress-wrap">
-          <div class="progress-info">
-            <span id="progressLabel">Soal 1 dari 15</span>
-            <span id="answeredLabel">Terjawab: 0</span>
-          </div>
-          <div class="progress-track">
-            <div class="progress-fill" id="progressFill"></div>
+  <!-- MAIN APP VIEW (Hidden initially) -->
+  <div class="main-app-wrap" id="mainAppWrap">
+    <header class="top-nav">
+      <div class="nav-inner">
+        <div class="brand" id="brandHome" style="cursor: pointer;">
+          <span class="brand-mark"></span>
+          <div class="brand-text">
+            <h1>Belajar Diniyah Aja</h1>
+            <p>Pilih Mata Pelajaran &amp; Evaluasi Mandiri</p>
           </div>
         </div>
+        <nav class="subject-tabs" id="subjectTabs" aria-label="Pilih Mata Pelajaran"></nav>
+      </div>
+    </header>
 
-        <div class="slider-viewport" id="sliderViewport">
-          <div class="slider-track" id="sliderTrack"></div>
+    <main class="workspace">
+      <aside class="sidebar" id="chapterSidebar">
+        <div class="sidebar-header">
+          <span class="eyebrow" id="sidebarEyebrow">Daftar Materi</span>
+          <h2 id="currentSubjectTitle">Aqidah</h2>
+          <p id="currentSubjectMeta">4 Bab &middot; 60 Soal</p>
         </div>
-
-        <div class="quiz-controls">
-          <button type="button" class="btn btn-secondary" id="btnPrev" disabled>Sebelumnya</button>
-          <div class="dot-strip" id="dotStrip"></div>
-          <button type="button" class="btn btn-primary" id="btnNext">Selanjutnya</button>
+        <ul class="chapter-list" id="chapterList"></ul>
+        <div class="sidebar-footer">
+          <button type="button" class="btn btn-secondary btn-full" id="btnAllChapters">
+            Latihan Gabungan Semua Bab
+          </button>
         </div>
-      </section>
+      </aside>
 
-      <!-- VIEW 3: RANGKUMAN HASIL -->
-      <section class="view-panel" id="resultView">
-        <div class="result-header-card">
-          <div class="score-ring">
-            <span class="score-value" id="scorePercent">0%</span>
-            <span class="score-sub" id="scoreFraction">0 / 15 Benar</span>
+      <section class="stage">
+        <div class="mode-bar">
+          <div class="segmented-control" role="tablist">
+            <button type="button" class="seg-btn active" data-mode="summary" id="tabSummary">Ringkasan Materi</button>
+            <button type="button" class="seg-btn" data-mode="quiz" id="tabQuiz">Latihan Soal</button>
           </div>
-          <div class="result-summary-text">
-            <span class="badge">Laporan Evaluasi</span>
-            <h3 id="resultHeading">Hasil Latihan Selesai</h3>
-            <p id="resultDescription">Tinjau kembali setiap butir soal di bawah ini untuk memastikan pemahaman kaidah dan dalil.</p>
-            <div class="result-actions">
-              <button type="button" class="btn btn-primary" id="btnRetryQuiz">Ulangi Latihan</button>
-              <button type="button" class="btn btn-secondary" id="btnBackToSummary">Kembali ke Ringkasan</button>
+          <div class="stage-meta" id="stageMeta">Bab 1</div>
+        </div>
+
+        <!-- VIEW 1: RINGKASAN MATERI -->
+        <article class="view-panel active" id="summaryView">
+          <div class="summary-card">
+            <header class="summary-header">
+              <span class="badge" id="summaryBadge">Bab 1</span>
+              <h3 id="summaryTitleAr" class="arabic-heading" dir="rtl" lang="ar"></h3>
+              <h4 id="summaryTitleId"></h4>
+            </header>
+            <div class="summary-body" id="summaryContent"></div>
+            <footer class="summary-footer">
+              <button type="button" class="btn btn-primary" id="btnStartChapterQuiz">
+                Mulai Latihan Bab Ini
+              </button>
+            </footer>
+          </div>
+        </article>
+
+        <!-- VIEW 2: SLIDE QUIZ -->
+        <section class="view-panel" id="quizView">
+          <div class="quiz-progress-wrap">
+            <div class="progress-info">
+              <span id="progressLabel">Soal 1 dari 15</span>
+              <span id="answeredLabel">Terjawab: 0</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="progressFill"></div>
             </div>
           </div>
-        </div>
 
-        <div class="review-filter-bar">
-          <button type="button" class="filter-chip active" data-filter="all">Semua Soal</button>
-          <button type="button" class="filter-chip" data-filter="wrong">Perlu Perbaikan</button>
-          <button type="button" class="filter-chip" data-filter="correct">Jawaban Tepat</button>
-        </div>
+          <div class="slider-viewport" id="sliderViewport">
+            <div class="slider-track" id="sliderTrack"></div>
+          </div>
 
-        <div class="review-list" id="reviewList"></div>
+          <div class="quiz-controls">
+            <button type="button" class="btn btn-secondary" id="btnPrev" disabled>Sebelumnya</button>
+            <div class="dot-strip" id="dotStrip"></div>
+            <button type="button" class="btn btn-primary" id="btnNext">Selanjutnya</button>
+          </div>
+        </section>
+
+        <!-- VIEW 3: RANGKUMAN HASIL -->
+        <section class="view-panel" id="resultView">
+          <div class="result-header-card">
+            <div class="score-ring">
+              <span class="score-value" id="scorePercent">0%</span>
+              <span class="score-sub" id="scoreFraction">0 / 15 Benar</span>
+            </div>
+            <div class="result-summary-text">
+              <span class="badge">Laporan Evaluasi</span>
+              <h3 id="resultHeading">Hasil Latihan Selesai</h3>
+              <p id="resultDescription">Tinjau kembali setiap butir soal di bawah ini untuk memastikan pemahaman kaidah dan dalil.</p>
+              <div class="result-actions">
+                <button type="button" class="btn btn-primary" id="btnRetryQuiz">Ulangi Latihan</button>
+                <button type="button" class="btn btn-secondary" id="btnBackToSummary">Kembali ke Ringkasan</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="review-filter-bar">
+            <button type="button" class="filter-chip active" data-filter="all">Semua Soal</button>
+            <button type="button" class="filter-chip" data-filter="wrong">Perlu Perbaikan</button>
+            <button type="button" class="filter-chip" data-filter="correct">Jawaban Tepat</button>
+          </div>
+
+          <div class="review-list" id="reviewList"></div>
+        </section>
       </section>
-    </section>
-  </main>
+    </main>
+  </div>
 
   <script src="js/data/aqidah.js"></script>
   <script src="js/data/arabic.js"></script>
@@ -125,3 +138,151 @@
   <script src="js/app.js"></script>
 </body>
 </html>
+```[cite: 93]
+
+---
+
+### 2. Perbarui `css/tokens.css`
+Tambahkan variabel warna khusus untuk keempat mata pelajaran di dalam file `css/tokens.css`:
+
+```css
+:root {
+  --bg-canvas: #F5F5F7;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F0F0F3;
+  --bg-glass: rgba(255, 255, 255, 0.82);
+
+  --ink-primary: #1D1D1F;
+  --ink-secondary: #515154;
+  --ink-tertiary: #86868B;
+
+  /* Default / Fallback Accent */
+  --accent-primary: #0066CC;
+  --accent-primary-hover: #0055B3;
+  --accent-soft: #EBF3FC;
+
+  /* Pembedaan Warna 4 Mata Pelajaran */
+  --color-aqidah: #0A8491;       /* Teal / Toska */
+  --color-aqidah-soft: #E6F3F5;
+  --color-arabic: #0066CC;       /* Biru Klasik */
+  --color-arabic-soft: #EBF3FC;
+  --color-nahwu: #5856D6;        /* Indigo / Ungu */
+  --color-nahwu-soft: #F0EFFF;
+  --color-shorof: #FF9500;       /* Amber / Jingga */
+  --color-shorof-soft: #FFF8EC;
+
+  --state-correct: #1E7E34;
+  --state-correct-bg: #EAF6ED;
+  --state-wrong: #C92A2A;
+  --state-wrong-bg: #FDF0F0;
+
+  --border-hairline: rgba(0, 0, 0, 0.08);
+  --border-strong: rgba(0, 0, 0, 0.14);
+  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.03);
+  --shadow-elevated: 0 12px 32px rgba(0, 0, 0, 0.08);
+
+  --font-latin: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-arabic: 'Amiri', 'Traditional Arabic', serif;
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+  --transition-snappy: 260ms cubic-bezier(0.25, 1, 0.5, 1);
+  --transition-slide: 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+```[cite: 94]
+
+---
+
+### 3. Perbarui `css/components.css`
+Tambahkan kode pengaturan *landing page* dan override warna tema mata pelajaran di bagian paling bawah file `css/components.css`:
+
+```css
+/* Landing Page Styles */
+body[data-view="landing"] .main-app-wrap {
+  display: none;
+}
+
+body[data-view="app"] .landing-view {
+  display: none;
+}
+
+.landing-view {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: radial-gradient(circle at 50% 20%, rgba(0, 102, 204, 0.06) 0%, transparent 60%), var(--bg-canvas);
+}
+
+.landing-hero {
+  max-width: 640px;
+  text-align: center;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  padding: 48px 36px;
+  box-shadow: var(--shadow-elevated);
+}
+
+.landing-badge {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent-primary);
+  background: var(--accent-soft);
+  padding: 5px 14px;
+  border-radius: var(--radius-pill);
+  margin-bottom: 16px;
+}
+
+.landing-hero h1 {
+  font-size: 2.3rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--ink-primary);
+  margin-bottom: 12px;
+}
+
+.landing-hero p {
+  font-size: 1.05rem;
+  color: var(--ink-secondary);
+  line-height: 1.65;
+  margin-bottom: 32px;
+}
+
+.btn-cta {
+  font-size: 1rem;
+  padding: 14px 32px;
+  border-radius: var(--radius-pill);
+}
+
+/* Subject-specific dynamic styling overrides */
+body[data-subject="aqidah"] {
+  --accent-primary: var(--color-aqidah);
+  --accent-primary-hover: #086b75;
+  --accent-soft: var(--color-aqidah-soft);
+}
+
+body[data-subject="arabic"] {
+  --accent-primary: var(--color-arabic);
+  --accent-primary-hover: #0055B3;
+  --accent-soft: var(--color-arabic-soft);
+}
+
+body[data-subject="nahwu"] {
+  --accent-primary: var(--color-nahwu);
+  --accent-primary-hover: #4644b4;
+  --accent-soft: var(--color-nahwu-soft);
+}
+
+body[data-subject="shorof"] {
+  --accent-primary: var(--color-shorof);
+  --accent-primary-hover: #e08400;
+  --accent-soft: var(--color-shorof-soft);
+}
+```[cite: 95]
