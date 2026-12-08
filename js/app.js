@@ -58,7 +58,6 @@
   }
 
   function renderSubjectTabs() {
-    if (!el.subjectTabs) return;
     el.subjectTabs.innerHTML = SUBJECTS.map((sub, idx) => `
       <button type="button" class="subject-tab ${idx === state.subjectIdx ? "active" : ""}" data-sub="${idx}">
         ${sub.name}
@@ -68,10 +67,9 @@
 
   function renderSidebar() {
     const sub = getSubject();
-    if (!sub) return;
     const totalQ = sub.chapters.reduce((acc, ch) => acc + ch.questions.length, 0);
     el.currentSubjectTitle.textContent = `${sub.name}`;
-    el.currentSubjectMeta.textContent = `${sub.chapters.length} Materi · ${totalQ} Soal`;
+    el.currentSubjectMeta.textContent = `${sub.chapters.length} Materi · ${totalQ} Butir Soal`;
 
     el.chapterList.innerHTML = sub.chapters.map((ch, idx) => `
       <li>
@@ -177,6 +175,7 @@
     el.btnPrev.disabled = current === 0;
     el.btnNext.textContent = current === total - 1 ? "Selesai & Lihat Hasil" : "Selanjutnya";
 
+    // Sync selected states
     el.sliderTrack.querySelectorAll(".option-btn").forEach(btn => {
       const q = Number(btn.dataset.q);
       const opt = Number(btn.dataset.opt);
@@ -258,129 +257,103 @@
     }).join("");
   }
 
-  // Event Listeners dengan dukungan sentuh iPad (click & touchend)
-  if (el.subjectTabs) {
-    el.subjectTabs.addEventListener("click", e => {
-      const tab = e.target.closest(".subject-tab");
-      if (!tab) return;
-      state.subjectIdx = Number(tab.dataset.sub);
-      state.chapterIdx = 0;
-      renderSubjectTabs();
-      renderSummary();
-    });
-  }
+  // Event Listeners
+  el.subjectTabs.addEventListener("click", e => {
+    const tab = e.target.closest(".subject-tab");
+    if (!tab) return;
+    state.subjectIdx = Number(tab.dataset.sub);
+    state.chapterIdx = 0;
+    renderSubjectTabs();
+    renderSummary();
+  });
 
-  if (el.chapterList) {
-    el.chapterList.addEventListener("click", e => {
-      const btn = e.target.closest(".chapter-item");
-      if (!btn) return;
-      state.chapterIdx = Number(btn.dataset.ch);
-      renderSummary();
-    });
-  }
+  el.chapterList.addEventListener("click", e => {
+    const btn = e.target.closest(".chapter-item");
+    if (!btn) return;
+    state.chapterIdx = Number(btn.dataset.ch);
+    renderSummary();
+  });
 
-  if (el.btnAllChapters) {
-    el.btnAllChapters.addEventListener("click", () => {
-      state.chapterIdx = -1;
-      renderSidebar();
-      prepareQuizQuestions();
-      renderQuizDeck();
-    });
-  }
+  el.btnAllChapters.addEventListener("click", () => {
+    state.chapterIdx = -1;
+    renderSidebar();
+    prepareQuizQuestions();
+    renderQuizDeck();
+  });
 
-  if (el.tabSummary) {
-    el.tabSummary.addEventListener("click", () => {
-      renderSummary();
-    });
-  }
+  el.tabSummary.addEventListener("click", () => {
+    renderSummary();
+  });
 
-  if (el.tabQuiz) {
-    el.tabQuiz.addEventListener("click", () => {
-      prepareQuizQuestions();
-      renderQuizDeck();
-    });
-  }
+  el.tabQuiz.addEventListener("click", () => {
+    prepareQuizQuestions();
+    renderQuizDeck();
+  });
 
-  if (el.btnStartChapterQuiz) {
-    el.btnStartChapterQuiz.addEventListener("click", () => {
-      prepareQuizQuestions();
-      renderQuizDeck();
-    });
-  }
+  el.btnStartChapterQuiz.addEventListener("click", () => {
+    prepareQuizQuestions();
+    renderQuizDeck();
+  });
 
-  if (el.sliderTrack) {
-    el.sliderTrack.addEventListener("click", e => {
-      const optBtn = e.target.closest(".option-btn");
-      if (!optBtn) return;
-      const qIdx = Number(optBtn.dataset.q);
-      const optIdx = Number(optBtn.dataset.opt);
-      state.answers[qIdx] = optIdx;
+  el.sliderTrack.addEventListener("click", e => {
+    const optBtn = e.target.closest(".option-btn");
+    if (!optBtn) return;
+    const qIdx = Number(optBtn.dataset.q);
+    const optIdx = Number(optBtn.dataset.opt);
+    state.answers[qIdx] = optIdx;
+    updateSlidePosition();
+  });
+
+  el.btnPrev.addEventListener("click", () => {
+    if (state.slideIdx > 0) {
+      state.slideIdx--;
       updateSlidePosition();
-    });
-  }
+    }
+  });
 
-  if (el.btnPrev) {
-    el.btnPrev.addEventListener("click", () => {
-      if (state.slideIdx > 0) {
+  el.btnNext.addEventListener("click", () => {
+    if (state.slideIdx < state.questions.length - 1) {
+      state.slideIdx++;
+      updateSlidePosition();
+    } else {
+      renderResults();
+    }
+  });
+
+  el.dotStrip.addEventListener("click", e => {
+    const dot = e.target.closest(".slide-dot");
+    if (!dot) return;
+    state.slideIdx = Number(dot.dataset.dot);
+    updateSlidePosition();
+  });
+
+  // Touch Swipe Gesture Support
+  let touchStartX = 0;
+  el.sliderViewport.addEventListener("touchstart", e => {
+    touchStartX = e.changedTouches[0].screenX;
+  }, { passive: true });
+
+  el.sliderViewport.addEventListener("touchend", e => {
+    const diff = touchStartX - e.changedTouches[0].screenX;
+    if (Math.abs(diff) > 48) {
+      if (diff > 0 && state.slideIdx < state.questions.length - 1) {
+        state.slideIdx++;
+        updateSlidePosition();
+      } else if (diff < 0 && state.slideIdx > 0) {
         state.slideIdx--;
         updateSlidePosition();
       }
-    });
-  }
+    }
+  }, { passive: true });
 
-  if (el.btnNext) {
-    el.btnNext.addEventListener("click", () => {
-      if (state.slideIdx < state.questions.length - 1) {
-        state.slideIdx++;
-        updateSlidePosition();
-      } else {
-        renderResults();
-      }
-    });
-  }
+  el.btnRetryQuiz.addEventListener("click", () => {
+    prepareQuizQuestions();
+    renderQuizDeck();
+  });
 
-  if (el.dotStrip) {
-    el.dotStrip.addEventListener("click", e => {
-      const dot = e.target.closest(".slide-dot");
-      if (!dot) return;
-      state.slideIdx = Number(dot.dataset.dot);
-      updateSlidePosition();
-    });
-  }
-
-  // Touch Swipe Gesture Support untuk iPad
-  let touchStartX = 0;
-  if (el.sliderViewport) {
-    el.sliderViewport.addEventListener("touchstart", e => {
-      touchStartX = e.changedTouches[0].screenX;
-    }, { passive: true });
-
-    el.sliderViewport.addEventListener("touchend", e => {
-      const diff = touchStartX - e.changedTouches[0].screenX;
-      if (Math.abs(diff) > 48) {
-        if (diff > 0 && state.slideIdx < state.questions.length - 1) {
-          state.slideIdx++;
-          updateSlidePosition();
-        } else if (diff < 0 && state.slideIdx > 0) {
-          state.slideIdx--;
-          updateSlidePosition();
-        }
-      }
-    }, { passive: true });
-  }
-
-  if (el.btnRetryQuiz) {
-    el.btnRetryQuiz.addEventListener("click", () => {
-      prepareQuizQuestions();
-      renderQuizDeck();
-    });
-  }
-
-  if (el.btnBackToSummary) {
-    el.btnBackToSummary.addEventListener("click", () => {
-      renderSummary();
-    });
-  }
+  el.btnBackToSummary.addEventListener("click", () => {
+    renderSummary();
+  });
 
   document.querySelectorAll(".filter-chip").forEach(chip => {
     chip.addEventListener("click", () => {
@@ -391,7 +364,19 @@
     });
   });
 
-  // Inisialisasi Pertama
+  // Keyboard Navigation
+  document.addEventListener("keydown", e => {
+    if (state.mode !== "quiz") return;
+    if (e.key === "ArrowRight" && state.slideIdx < state.questions.length - 1) {
+      state.slideIdx++;
+      updateSlidePosition();
+    } else if (e.key === "ArrowLeft" && state.slideIdx > 0) {
+      state.slideIdx--;
+      updateSlidePosition();
+    }
+  });
+
+  // Boot
   renderSubjectTabs();
   renderSummary();
 })();
