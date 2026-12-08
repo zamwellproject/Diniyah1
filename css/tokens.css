@@ -1,36 +1,41 @@
 :root {
-  /* DKV Neutral Surface Hierarchy (Apple Human Interface Inspired) */
   --bg-canvas: #F5F5F7;
   --bg-surface: #FFFFFF;
   --bg-subtle: #F0F0F3;
   --bg-glass: rgba(255, 255, 255, 0.82);
 
-  /* Ink & Contrast (WCAG AAA Compliant) */
   --ink-primary: #1D1D1F;
   --ink-secondary: #515154;
   --ink-tertiary: #86868B;
 
-  /* Functional Semantic Accents */
+  /* Default / Fallback Accent */
   --accent-primary: #0066CC;
   --accent-primary-hover: #0055B3;
   --accent-soft: #EBF3FC;
+
+  /* Pembedaan Warna 4 Mata Pelajaran */
+  --color-aqidah: #0A8491;       /* Teal / Toska */
+  --color-aqidah-soft: #E6F3F5;
+  --color-arabic: #0066CC;       /* Biru Klasik */
+  --color-arabic-soft: #EBF3FC;
+  --color-nahwu: #5856D6;        /* Indigo / Ungu */
+  --color-nahwu-soft: #F0EFFF;
+  --color-shorof: #FF9500;       /* Amber / Jingga */
+  --color-shorof-soft: #FFF8EC;
 
   --state-correct: #1E7E34;
   --state-correct-bg: #EAF6ED;
   --state-wrong: #C92A2A;
   --state-wrong-bg: #FDF0F0;
 
-  /* Hairline Borders & Elevation */
   --border-hairline: rgba(0, 0, 0, 0.08);
   --border-strong: rgba(0, 0, 0, 0.14);
   --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.03);
   --shadow-elevated: 0 12px 32px rgba(0, 0, 0, 0.08);
 
-  /* Typography */
   --font-latin: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-arabic: 'Amiri', 'Traditional Arabic', serif;
 
-  /* Spatial Rhythm (8pt Grid) */
   --radius-sm: 10px;
   --radius-md: 16px;
   --radius-lg: 22px;
