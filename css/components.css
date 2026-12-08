@@ -513,3 +513,91 @@
     font-size: 1.45rem;
   }
 }
+
+/* Landing Page Styles */
+body[data-view="landing"] .main-app-wrap {
+  display: none;
+}
+
+body[data-view="app"] .landing-view {
+  display: none;
+}
+
+.landing-view {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: radial-gradient(circle at 50% 20%, rgba(0, 102, 204, 0.06) 0%, transparent 60%), var(--bg-canvas);
+}
+
+.landing-hero {
+  max-width: 640px;
+  text-align: center;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  padding: 48px 36px;
+  box-shadow: var(--shadow-elevated);
+}
+
+.landing-badge {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent-primary);
+  background: var(--accent-soft);
+  padding: 5px 14px;
+  border-radius: var(--radius-pill);
+  margin-bottom: 16px;
+}
+
+.landing-hero h1 {
+  font-size: 2.3rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--ink-primary);
+  margin-bottom: 12px;
+}
+
+.landing-hero p {
+  font-size: 1.05rem;
+  color: var(--ink-secondary);
+  line-height: 1.65;
+  margin-bottom: 32px;
+}
+
+.btn-cta {
+  font-size: 1rem;
+  padding: 14px 32px;
+  border-radius: var(--radius-pill);
+}
+
+/* Subject-specific dynamic styling overrides */
+body[data-subject="aqidah"] {
+  --accent-primary: var(--color-aqidah);
+  --accent-primary-hover: #086b75;
+  --accent-soft: var(--color-aqidah-soft);
+}
+
+body[data-subject="arabic"] {
+  --accent-primary: var(--color-arabic);
+  --accent-primary-hover: #0055B3;
+  --accent-soft: var(--color-arabic-soft);
+}
+
+body[data-subject="nahwu"] {
+  --accent-primary: var(--color-nahwu);
+  --accent-primary-hover: #4644b4;
+  --accent-soft: var(--color-nahwu-soft);
+}
+
+body[data-subject="shorof"] {
+  --accent-primary: var(--color-shorof);
+  --accent-primary-hover: #e08400;
+  --accent-soft: var(--color-shorof-soft);
+}
+```[cite: 95]
